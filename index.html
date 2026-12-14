@@ -1,490 +1,1830 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="#">PeerPark - Smart P2P Parking</title>
-  <link href="style.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PeerPark — Smart Peer-to-Peer Parking for Lahore</title>
+    <meta
+      name="description"
+      content="Find, reserve, and monetize verified private parking spaces across Lahore with real-time geospatial discovery, OSRM routing, and JazzCash/EasyPaisa escrow."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFFF00'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='36' fill='%23171815'%3EP%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: '#FFFF00',
+              brandHover: '#ECEC00',
+              onBrand: '#171815',
+              canvas: '#F0F0EE',
+              shell: '#E9E9E5',
+              surface: '#FFFFFF',
+              recessed: '#F4F4F1',
+              ink: '#171815',
+              muted: '#555752',
+              line: '#D8D9D3',
+              outline: '#82847B',
+              route: '#3344B7',
+              success: '#176044',
+              successBg: '#E1F0E8',
+              warning: '#79500B',
+              warningBg: '#F7EDD8',
+              danger: '#9B3032',
+              dangerBg: '#F9E7E7',
+              info: '#344D89',
+              infoBg: '#E6EBF8',
+            },
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            },
+            borderRadius: {
+              control: '0.75rem',
+              panel: '1.625rem',
+              shell: '2.125rem',
+            },
+            boxShadow: {
+              float: '0 3px 8px rgb(23 24 21 / 6%)',
+              panel: '0 12px 32px rgb(23 24 21 / 7%)',
+            },
+          },
+        },
+      };
 
-</head>
-<body class="bg-bg text-text1 font-dmsans text-base leading-relaxed overflow-x-hidden antialiased">
+      document.addEventListener('DOMContentLoaded', () => {
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        if (menuBtn && mobileNav) {
+          menuBtn.addEventListener('click', () => {
+            const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', String(!expanded));
+            mobileNav.classList.toggle('hidden');
+          });
 
-  <nav class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-[5%] py-4 bg-bg/90 backdrop-blur-md border-b border-border1">
-    <div class="font-syne font-extrabold text-[1.4rem] text-green1 tracking-tight flex items-center">
-      <a href="#" class="text-green1">Peer<em class="text-text1">Park</em></a>
-    </div>
-    <div class="hidden md:flex items-center gap-8">
-      <a href="#features" class="text-text2 hover:text-green1 text-[0.9rem] transition-colors">Features</a>
-      <a href="#how" class="text-text2 hover:text-green1 text-[0.9rem] transition-colors">How it Works</a>
-      <a href="#roles" class="text-text2 hover:text-green1 text-[0.9rem] transition-colors">For You</a>
-      <a href="#ai" class="text-text2 hover:text-green1 text-[0.9rem] transition-colors">AI Engine</a>
-      <a href="#admin" class="text-text2 hover:text-green1 text-[0.9rem] transition-colors">Admin</a>
-      <a href="#safety" class="text-text2 hover:text-green1 text-[0.9rem] transition-colors">Performance</a>
-      <a href="#download" class="bg-green1 text-[#0a1a0a] px-5 py-2 rounded-md font-semibold text-[0.88rem] hover:bg-accent hover:-translate-y-[1px] transition-all">Get the App</a>
-    </div>
-  </nav>
+          mobileNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+              menuBtn.setAttribute('aria-expanded', 'false');
+              mobileNav.classList.add('hidden');
+            });
+          });
+        }
+      });
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --brand: #ffff00;
+        --brand-hover: #ecec00;
+        --on-brand: #171815;
+        --canvas: #f0f0ee;
+        --shell: #e9e9e5;
+        --surface: #ffffff;
+        --recessed: #f4f4f1;
+        --ink: #171815;
+        --muted: #555752;
+        --line: #d8d9d3;
+        --outline: #82847b;
+        --route: #3344b7;
+        --success: #176044;
+        --success-bg: #e1f0e8;
+        --warning: #79500b;
+        --warning-bg: #f7edd8;
+        --danger: #9b3032;
+        --danger-bg: #f9e7e7;
+        --info: #344d89;
+        --info-bg: #e6ebf8;
+        --shadow-float: 0 3px 8px rgb(23 24 21 / 6%);
+        --shadow-panel: 0 12px 32px rgb(23 24 21 / 7%);
+      }
 
-  <section class="bg-bg2 min-h-screen flex flex-col items-center justify-center text-center px-[5%] pt-[120px] pb-[80px] relative overflow-hidden">
-    <div class="hero-grid absolute inset-0 opacity/10 opacity-[0.07]"></div>
-    <div class="absolute top-[20%] left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[radial-gradient(ellipse,rgba(74,222,128,0.12)_0%,transparent_70%)] pointer-events-none"></div>
+      html {
+        scroll-behavior: smooth;
+        font-family:
+          'Inter',
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--ink);
+        background-color: var(--canvas);
+        -webkit-font-smoothing: antialiased;
+      }
 
-    <div class="inline-flex items-center gap-2 bg-surface border border-border2 text-green1 text-[0.78rem] font-medium px-4 py-1.5 rounded-full mb-8 tracking-wide z-10">
-      <span class="w-1.5 h-1.5 rounded-full bg-green1 animate-pulse-dot"></span>
-      Currently Active Users · 5978
-    </div>
+      body {
+        margin: 0;
+        background-color: var(--canvas);
+        color: var(--ink);
+      }
 
-    <h1 class="font-syne text-[clamp(2.3rem,3.5vw,5.5rem)] font-extrabold max-w-[820px] text-text1 mb-5 tracking-tight relative z-10">
-      Park smarter with <em class="not-italic text-green1">AI-powered</em> peer sharing
-    </h1>
+      ::selection {
+        background: var(--brand);
+        color: var(--on-brand);
+      }
 
-    <p class="text-[1.1rem] text-text2 max-w-[560px] font-light mb-10 leading-relaxed relative z-10">
-      PeerPark connects drivers to nearby private parking spaces through app in real-time. No more cruising, no more wasted spaces. <br><em class="italic text-green1 font-bold font-syne">Built for Ease, Designed for People.</em>
-    </p>
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
 
-    <div class="flex flex-wrap justify-center gap-4 relative z-10">
-      <a href="#download" class="bg-green1 text-[#0a1a0a] px-8 py-3.5 rounded-lg font-syne font-bold text-[0.95rem] hover:-translate-y-0.5 hover:bg-accent transition-all flex items-center gap-2">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        Find Parking
-      </a>
-      <a href="#how" class="bg-transparent text-text2 border border-border2 px-7 py-3.5 rounded-lg text-[0.95rem] hover:border-green1 hover:text-green1 transition-all flex items-center gap-2">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-        See How it Works
-      </a>
-    </div>
+      ::-webkit-scrollbar-track {
+        background: var(--canvas);
+      }
 
-    <div class="flex gap-12 mt-16 pt-10 border-t border-border1 relative z-10">
-      <div class="text-center">
-        <div class="font-syne text-3xl font-extrabold text-green1">30%</div>
-        <div class="text-[0.78rem] text-text3 mt-1">of city traffic is parking search</div>
-      </div>
-      <div class="text-center">
-        <div class="font-syne text-3xl font-extrabold text-green1">P2P</div>
-        <div class="text-[0.78rem] text-text3 mt-1">shared economy model</div>
-      </div>
-      <div class="text-center hidden sm:block">
-        <div class="font-syne text-3xl font-extrabold text-green1">AI</div>
-        <div class="text-[0.78rem] text-text3 mt-1">smart recommendations</div>
-      </div>
-      <div class="text-center hidden sm:block">
-        <div class="font-syne text-3xl font-extrabold text-green1">99.5%</div>
-        <div class="text-[0.78rem] text-text3 mt-1">target uptime SLA</div>
-      </div>
-    </div>
-  </section>
+      ::-webkit-scrollbar-thumb {
+        background: #c8cac2;
+        border-radius: 999px;
+        border: 2px solid var(--canvas);
+      }
 
-  <section id="features" class="py-24 px-[5%] bg-bg">
-    <div class="text-center mb-16">
-      <div class="text-[0.72rem] font-semibold tracking-widest uppercase text-green1 mb-3">What PeerPark offers</div>
-      <h2 class="font-syne text-[clamp(1.8rem,4vw,3rem)] font-extrabold tracking-tight text-text1 mb-4 max-w-[640px] mx-auto">Every feature you need to park with confidence</h2>
-      <p class="text-text2 font-light text-base max-w-[560px] mx-auto leading-relaxed">From real-time maps to escrow-based payments. PeerPark is built end-to-end for Pakistan's urban drivers and homeowners.</p>
-    </div>
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--outline);
+      }
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-border1 border border-border1 rounded-2xl overflow-hidden">
-      <div class="bg-bg2 p-8 hover:bg-surface transition-colors">
-        <div class="w-11 h-11 rounded-lg bg-surface2 border border-border2 flex items-center justify-center mb-5 text-xl">🗺️</div>
-        <h3 class="font-syne text-[1.05rem] font-bold mb-2 tracking-tight">Live Map Discovery</h3>
-        <p class="text-[0.88rem] text-text2 leading-relaxed">Find available spots near you on an interactive map powered by OpenStreetMap — with real-time updates.</p>
-      </div>
-      <div class="bg-bg2 p-8 hover:bg-surface transition-colors">
-        <div class="w-11 h-11 rounded-lg bg-surface2 border border-border2 flex items-center justify-center mb-5 text-xl">📅</div>
-        <h3 class="font-syne text-[1.05rem] font-bold mb-2 tracking-tight">Instant Booking Engine</h3>
-        <p class="text-[0.88rem] text-text2 leading-relaxed">Select your timeframe, calculate costs automatically, and lock in your spot before anyone else does.</p>
-      </div>
-      <div class="bg-bg2 p-8 hover:bg-surface transition-colors">
-        <div class="w-11 h-11 rounded-lg bg-surface2 border border-border2 flex items-center justify-center mb-5 text-xl">🏠</div>
-        <h3 class="font-syne text-[1.05rem] font-bold mb-2 tracking-tight">Host Listing Management</h3>
-        <p class="text-[0.88rem] text-text2 leading-relaxed">Homeowners list their driveways with photos, hourly pricing, and calendar availability — all admin approved.</p>
-      </div>
-      <div class="bg-bg2 p-8 hover:bg-surface transition-colors">
-        <div class="w-11 h-11 rounded-lg bg-surface2 border border-border2 flex items-center justify-center mb-5 text-xl">🔔</div>
-        <h3 class="font-syne text-[1.05rem] font-bold mb-2 tracking-tight">Real-Time Notifications</h3>
-        <p class="text-[0.88rem] text-text2 leading-relaxed">Hosts get instant in-app alerts for new bookings. Drivers get confirmations and status updates.</p>
-      </div>
-      <div class="bg-bg2 p-8 hover:bg-surface transition-colors">
-        <div class="w-11 h-11 rounded-lg bg-surface2 border border-border2 flex items-center justify-center mb-5 text-xl">💸</div>
-        <h3 class="font-syne text-[1.05rem] font-bold mb-2 tracking-tight">Escrow Payments</h3>
-        <p class="text-[0.88rem] text-text2 leading-relaxed">Funds are securely held until session completion. Supports EasyPaisa and JazzCash natively.</p>
-      </div>
-      <div class="bg-bg2 p-8 hover:bg-surface transition-colors">
-        <div class="w-11 h-11 rounded-lg bg-surface2 border border-border2 flex items-center justify-center mb-5 text-xl">⭐</div>
-        <h3 class="font-syne text-[1.05rem] font-bold mb-2 tracking-tight">Safety Index & Ratings</h3>
-        <p class="text-[0.88rem] text-text2 leading-relaxed">Every spot is scored 1–10 on security. Mutual ratings build trust between hosts and drivers over time.</p>
-      </div>
-    </div>
-  </section>
+      .hero-grid {
+        background-image:
+          linear-gradient(rgb(23 24 21 / 5%) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(23 24 21 / 5%) 1px, transparent 1px);
+        background-size: 56px 56px;
+      }
 
-  <section id="how" class="py-24 px-[5%] bg-bg2">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center max-w-7xl mx-auto">
-      <div>
-        <div class="text-[0.72rem] font-semibold tracking-widest uppercase text-green1 mb-3">Simple process</div>
-        <h2 class="font-syne text-[clamp(1.8rem,4vw,3rem)] font-extrabold tracking-tight text-text1 mb-4">From searching to parked in minutes</h2>
-        <p class="text-text2 font-light text-base mb-10">PeerPark's flow is designed to be fast, secure, and intuitive for both drivers and hosts.</p>
+      .map-grid {
+        background-image:
+          linear-gradient(rgb(23 24 21 / 7%) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(23 24 21 / 7%) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
 
-        <div class="flex flex-col">
-          <div class="flex gap-5 py-6 border-b border-border1">
-            <div class="font-syne text-[0.72rem] font-extrabold text-green1 min-w-[32px] pt-0.5 tracking-wider">01</div>
-            <div>
-              <h4 class="font-syne text-base font-bold mb-1">Sign up & verify</h4>
-              <p class="text-[0.88rem] text-text2">Register with your email, phone, and name. JWT-secured login keeps your account safe.</p>
-            </div>
+      .brand-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 2.35rem;
+        height: 2.35rem;
+        border-radius: 0.75rem;
+        background: var(--brand);
+        color: var(--on-brand);
+        font-weight: 800;
+        font-size: 1.125rem;
+        letter-spacing: -0.04em;
+        box-shadow: var(--shadow-float);
+      }
+
+      .panel-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 1.625rem;
+        box-shadow: var(--shadow-float);
+      }
+
+      .shell-frame {
+        background: var(--shell);
+        border: 1px solid var(--line);
+        border-radius: 2.125rem;
+      }
+
+      .pill-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.28rem 0.72rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .pill-success {
+        background: var(--success-bg);
+        color: var(--success);
+      }
+
+      .pill-warning {
+        background: var(--warning-bg);
+        color: var(--warning);
+      }
+
+      .pill-danger {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      .pill-info {
+        background: var(--info-bg);
+        color: var(--info);
+      }
+
+      .btn-brand {
+        background: var(--brand);
+        color: var(--on-brand);
+        font-weight: 600;
+        border-radius: 999px;
+        transition:
+          background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+          transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .btn-brand:hover {
+        background: var(--brand-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        font-weight: 600;
+        border-radius: 999px;
+        transition:
+          background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+          transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .btn-secondary:hover {
+        background: var(--recessed);
+        transform: translateY(-1px);
+      }
+
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(0.82);
+        }
+      }
+
+      .animate-pulse-dot {
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+
+      @keyframes ripple {
+        0% {
+          transform: translate(-50%, -50%) scale(0.5);
+          opacity: 0.85;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(2.4);
+          opacity: 0;
+        }
+      }
+
+      .animate-ripple {
+        animation: ripple 2.2s ease-out infinite;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-canvas text-ink font-sans antialiased selection:bg-brand selection:text-onBrand"
+  >
+    <!-- Floating Navigation -->
+    <header class="sticky top-0 z-50 px-4 sm:px-6 pt-4">
+      <div class="max-w-7xl mx-auto">
+        <nav
+          class="bg-surface/90 backdrop-blur-md border border-line rounded-full px-4 sm:px-6 h-16 flex items-center justify-between shadow-float"
+          aria-label="Primary Navigation"
+        >
+          <a href="#" class="flex items-center gap-3 focus:outline-none">
+            <span class="brand-mark" aria-hidden="true">P</span>
+            <span class="text-lg font-extrabold tracking-tight text-ink"
+              >PeerPark</span
+            >
+          </a>
+
+          <div
+            class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted"
+          >
+            <a href="#features" class="hover:text-ink transition-colors"
+              >Features</a
+            >
+            <a href="#how" class="hover:text-ink transition-colors"
+              >How It Works</a
+            >
+            <a href="#roles" class="hover:text-ink transition-colors"
+              >Drivers &amp; Hosts</a
+            >
+            <a href="#escrow" class="hover:text-ink transition-colors"
+              >Escrow &amp; Routing</a
+            >
+            <a href="#admin" class="hover:text-ink transition-colors"
+              >Admin Panel</a
+            >
+            <a href="#safety" class="hover:text-ink transition-colors"
+              >Architecture</a
+            >
           </div>
-          <div class="flex gap-5 py-6 border-b border-border1">
-            <div class="font-syne text-[0.72rem] font-extrabold text-green1 min-w-[32px] pt-0.5 tracking-wider">02</div>
-            <div>
-              <h4 class="font-syne text-base font-bold mb-1">Discover nearby spaces</h4>
-              <p class="text-[0.88rem] text-text2">Open the map — spot markers appear based on your GPS coordinates in under 3 seconds.</p>
-            </div>
+
+          <div class="hidden sm:flex items-center gap-2.5">
+            <a href="#admin" class="btn-secondary px-4 py-2 text-sm"
+              >Admin Portal</a
+            >
+            <a href="#download" class="btn-brand px-5 py-2 text-sm"
+              >Get the App</a
+            >
           </div>
-          <div class="flex gap-5 py-6 border-b border-border1">
-            <div class="font-syne text-[0.72rem] font-extrabold text-green1 min-w-[32px] pt-0.5 tracking-wider">03</div>
-            <div>
-              <h4 class="font-syne text-base font-bold mb-1">Book your spot</h4>
-              <p class="text-[0.88rem] text-text2">Choose duration, view the cost, and send a booking request. The host is notified instantly.</p>
-            </div>
-          </div>
-          <div class="flex gap-5 py-6 border-b border-border1">
-            <div class="font-syne text-[0.72rem] font-extrabold text-green1 min-w-[32px] pt-0.5 tracking-wider">04</div>
-            <div>
-              <h4 class="font-syne text-base font-bold mb-1">Host accepts & you pay</h4>
-              <p class="text-[0.88rem] text-text2">Payment is processed via EasyPaisa/JazzCash and held in escrow until session ends.</p>
-            </div>
-          </div>
-          <div class="flex gap-5 py-6">
-            <div class="font-syne text-[0.72rem] font-extrabold text-green1 min-w-[32px] pt-0.5 tracking-wider">05</div>
-            <div>
-              <h4 class="font-syne text-base font-bold mb-1">Park, leave, rate</h4>
-              <p class="text-[0.88rem] text-text2">Session completes, funds release. Both parties rate each other to build platform trust.</p>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-line bg-recessed text-ink"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 7h16M4 12h16M4 17h16"
+              />
+            </svg>
+          </button>
+        </nav>
+
+        <!-- Mobile Dropdown -->
+        <div
+          id="mobile-nav"
+          class="hidden lg:hidden mt-2 bg-surface border border-line rounded-panel p-4 shadow-panel"
+        >
+          <div class="flex flex-col gap-2 text-sm font-medium text-ink">
+            <a
+              href="#features"
+              class="px-3 py-2 rounded-control hover:bg-recessed"
+              >Features</a
+            >
+            <a href="#how" class="px-3 py-2 rounded-control hover:bg-recessed"
+              >How It Works</a
+            >
+            <a href="#roles" class="px-3 py-2 rounded-control hover:bg-recessed"
+              >Drivers &amp; Hosts</a
+            >
+            <a
+              href="#escrow"
+              class="px-3 py-2 rounded-control hover:bg-recessed"
+              >Escrow &amp; Routing</a
+            >
+            <a href="#admin" class="px-3 py-2 rounded-control hover:bg-recessed"
+              >Admin Panel</a
+            >
+            <a
+              href="#safety"
+              class="px-3 py-2 rounded-control hover:bg-recessed"
+              >Architecture</a
+            >
+            <div class="pt-2 mt-1 border-t border-line flex gap-2">
+              <a
+                href="#admin"
+                class="btn-secondary flex-1 text-center py-2.5 text-sm"
+                >Admin Portal</a
+              >
+              <a
+                href="#download"
+                class="btn-brand flex-1 text-center py-2.5 text-sm"
+                >Get the App</a
+              >
             </div>
           </div>
         </div>
       </div>
+    </header>
 
-      <div class="flex justify-center items-center">
-        <div class="w-[240px] h-[480px] bg-surface rounded-[32px] border-2 border-border2 overflow-hidden relative shadow-[0_40px_80px_rgba(0,0,0,0.5)]">
-          <div class="w-[80px] h-[20px] bg-bg rounded-b-xl mx-auto relative z-10"></div>
-          
-          <div class="p-3 px-4">
-            <div class="text-[0.68rem] text-text3 font-semibold tracking-wide uppercase mb-2">Nearby Parking</div>
-            
-            <div class="w-full h-[200px] bg-bg3 rounded-xl relative overflow-hidden mb-3">
-              <div class="map-grid absolute inset-0 opacity-30"></div>
-              <div class="animate-ripple absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-[1.5px] border-blue-400/40"></div>
-              <div class="absolute w-2.5 h-2.5 rounded-full border-2 border-white -translate-x-1/2 -translate-y-1/2 bg-blue-400 top-1/2 left-1/2"></div>
-              <div class="absolute w-2.5 h-2.5 rounded-full border-2 border-white -translate-x-1/2 -translate-y-1/2 bg-green1 top-[40%] left-[55%]"></div>
-              <div class="absolute w-2.5 h-2.5 rounded-full border-2 border-white -translate-x-1/2 -translate-y-1/2 bg-green2 top-[65%] left-[30%]"></div>
-              <div class="absolute w-2.5 h-2.5 rounded-full border-2 border-white -translate-x-1/2 -translate-y-1/2 bg-green1 top-[25%] left-[70%]"></div>
-              <div class="absolute w-2.5 h-2.5 rounded-full border-2 border-white -translate-x-1/2 -translate-y-1/2 bg-amber1 top-[55%] left-[72%]"></div>
-              
-              <svg class="absolute inset-0 w-full h-full" viewBox="0 0 208 200" preserveAspectRatio="none">
-                <line x1="0" y1="100" x2="208" y2="100" stroke="rgba(255,255,255,0.07)" stroke-width="4"/>
-                <line x1="104" y1="0" x2="104" y2="200" stroke="rgba(255,255,255,0.07)" stroke-width="4"/>
-                <line x1="0" y1="60" x2="208" y2="140" stroke="rgba(255,255,255,0.04)" stroke-width="3"/>
+    <!-- Hero Section -->
+    <section
+      class="relative overflow-hidden hero-grid pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6"
+    >
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-3xl mx-auto text-center">
+          <div
+            class="inline-flex items-center gap-2.5 bg-surface border border-line rounded-full px-4 py-1.5 text-xs font-semibold text-muted shadow-float mb-6"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-success animate-pulse-dot"
+            ></span>
+            <span
+              >Lahore Peer-to-Peer Parking · OpenStreetMap &amp; OSRM
+              Build</span
+            >
+          </div>
+
+          <h1
+            class="text-4xl sm:text-6xl font-extrabold tracking-tight text-ink leading-[1.06]"
+          >
+            Find &amp; Share Private Parking Across Lahore.
+          </h1>
+
+          <p
+            class="mt-6 text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto"
+          >
+            PeerPark connects drivers searching for safe, affordable parking
+            with verified homeowners and commercial lot hosts—powered by MongoDB
+            <code class="text-ink font-semibold">2dsphere</code>
+            discovery, OSRM road routing, and JazzCash &amp; EasyPaisa escrow
+            settlement.
+          </p>
+
+          <div
+            class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5"
+          >
+            <a
+              href="#how"
+              class="btn-brand w-full sm:w-auto px-7 py-3.5 text-sm sm:text-base inline-flex items-center justify-center gap-2"
+            >
+              <span>Explore Mobile App</span>
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 12h14m-6-6 6 6-6 6"
+                />
               </svg>
-            </div>
+            </a>
+            <a
+              href="#admin"
+              class="btn-secondary w-full sm:w-auto px-7 py-3.5 text-sm sm:text-base inline-flex items-center justify-center gap-2"
+            >
+              <span>Inspect Admin Panel</span>
+            </a>
+          </div>
+        </div>
 
-            <div class="bg-surface2 border border-border2 rounded-lg p-2.5 mb-2">
-              <div class="flex justify-between items-center">
-                <span class="text-[0.72rem] font-semibold">Ali's Driveway</span>
-                <span class="text-[0.72rem] text-green1 font-bold">Rs 120/hr</span>
-              </div>
-              <div class="text-[0.65rem] text-text3 mt-0.5">0.3 km away · Safety 9/10 · CCTV</div>
-              <div class="text-amber1 text-[0.6rem] flex gap-0.5 mt-1">★★★★★</div>
-            </div>
-
-            <div class="bg-surface2 border border-border2 rounded-lg p-2.5 mb-2">
-              <div class="flex justify-between items-center">
-                <span class="text-[0.72rem] font-semibold">Gulberg Garage</span>
-                <span class="text-[0.72rem] text-green1 font-bold">Rs 80/hr</span>
-              </div>
-              <div class="text-[0.65rem] text-text3 mt-0.5">0.6 km away · Safety 7/10 · Covered</div>
-              <div class="text-amber1 text-[0.6rem] flex gap-0.5 mt-1">★★★★☆</div>
-            </div>
-
-            <button class="w-full py-2 bg-green1 text-[#0a1a0a] rounded-lg font-syne font-bold text-[0.7rem] mt-1 cursor-default">Book Now</button>
+        <!-- 4 Grounded KPI Cards -->
+        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="panel-card p-5 sm:p-6">
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-muted"
+            >
+              Revenue Split
+            </p>
+            <p
+              class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink"
+            >
+              90% / 10%
+            </p>
+            <p class="mt-1 text-xs text-muted">
+              Host net payout vs. platform fee
+            </p>
+          </div>
+          <div class="panel-card p-5 sm:p-6">
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-muted"
+            >
+              Auto-Expiry Hold
+            </p>
+            <p
+              class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink"
+            >
+              15 min
+            </p>
+            <p class="mt-1 text-xs text-muted">
+              Releases unpaid pending requests
+            </p>
+          </div>
+          <div class="panel-card p-5 sm:p-6">
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-muted"
+            >
+              Spatial Engine
+            </p>
+            <p
+              class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink"
+            >
+              2dsphere
+            </p>
+            <p class="mt-1 text-xs text-muted">
+              Radius queries + OSRM road ETA
+            </p>
+          </div>
+          <div class="panel-card p-5 sm:p-6">
+            <p
+              class="text-xs font-semibold uppercase tracking-wider text-muted"
+            >
+              Live Sync
+            </p>
+            <p
+              class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink"
+            >
+              Socket.io
+            </p>
+            <p class="mt-1 text-xs text-muted">
+              Instant booking &amp; check-in updates
+            </p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="roles" class="py-24 px-[5%] bg-bg">
-    <div class="text-[0.72rem] font-semibold tracking-widest uppercase text-green1 mb-3">Built for everyone</div>
-    <h2 class="font-syne text-[clamp(1.8rem,4vw,3rem)] font-extrabold tracking-tight text-text1 mb-4">Two sides of the same parking revolution</h2>
-    <p class="text-text2 font-light text-base max-w-[560px]">Whether you're looking for a spot or monetising your unused space, PeerPark works for you.</p>
+    <!-- Core Platform Features -->
+    <section id="features" class="py-20 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl">
+          <span class="pill-status pill-info">Core Capabilities</span>
+          <h2
+            class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink"
+          >
+            Every module engineered for real urban parking.
+          </h2>
+          <p class="mt-3 text-muted text-base leading-relaxed">
+            Built around a unified Node.js API, Expo mobile client, and React
+            governance portal—no placeholder flows, every feature maps directly
+            to our production codebase.
+          </p>
+        </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14">
-      <div class="bg-surface border border-border2 rounded-2xl p-10 relative overflow-hidden border-t-4 border-t-green1">
-        <span class="text-4xl block mb-4">🚗</span>
-        <h3 class="font-syne text-2xl font-extrabold mb-1">For Drivers</h3>
-        <p class="text-text2 text-[0.9rem] mb-6">Stop wasting time circling blocks. Find and book secure, affordable parking in seconds.</p>
-        <ul class="flex flex-col gap-3">
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Real-time map with live availability</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>AI-recommended spots based on your history</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Filter by price, safety, EV charging, CCTV</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Escrow-protected payments via EasyPaisa/JazzCash</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Digital invoice after every session</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Rate hosts and read community reviews</li>
-        </ul>
-      </div>
-
-      <div class="bg-surface border border-border2 rounded-2xl p-10 relative overflow-hidden border-t-4 border-t-accent">
-        <span class="text-4xl block mb-4">🏡</span>
-        <h3 class="font-syne text-2xl font-extrabold mb-1">For Hosts</h3>
-        <p class="text-text2 text-[0.9rem] mb-6">Your unused driveway is earning potential. List it once and earn while you sleep.</p>
-        <ul class="flex flex-col gap-3">
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>List your space in minutes with photos & map pin</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Set your own hourly rate and availability calendar</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Admin-verified listing for driver trust</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Accept or decline booking requests</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Instant in-app notifications for every request</li>
-          <li class="flex items-start gap-2.5 text-[0.88rem] text-text2"><div class="w-[18px] h-[18px] rounded-full bg-[rgba(74,222,128,0.1)] border border-border2 flex items-center justify-center shrink-0 mt-0.5 text-[0.65rem] text-green1">✓</div>Build your safety reputation through ratings</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="ai" class="py-24 px-[5%] bg-bg2">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center max-w-7xl mx-auto">
-      <div>
-        <div class="text-[0.72rem] font-semibold tracking-widest uppercase text-green1 mb-3">Intelligence layer</div>
-        <h2 class="font-syne text-[clamp(1.8rem,4vw,3rem)] font-extrabold tracking-tight text-text1 mb-4">AI that learns your parking preferences</h2>
-        <p class="text-text2 font-light text-base mb-8">PeerPark's recommendation engine analyzes your booking history, location patterns, and real-time demand to surface the best spots for you.</p>
-
-        <div class="flex flex-col gap-4">
-          <div class="flex gap-3 items-start">
-            <div class="w-9 h-9 shrink-0 bg-surface2 border border-border2 rounded-lg flex items-center justify-center text-base">🧠</div>
+        <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="panel-card p-6 flex flex-col justify-between">
             <div>
-              <h4 class="font-syne text-[0.95rem] font-bold mb-1">Personalized Recommendations</h4>
-              <p class="text-[0.82rem] text-text2">The system learns from your past sessions — preferred price ranges, safety minimums, and location patterns — to rank results for you specifically.</p>
+              <div
+                class="w-11 h-11 rounded-control bg-brand text-onBrand flex items-center justify-center mb-5 shadow-float"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"
+                  />
+                  <circle cx="12" cy="9.5" r="2.5" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ink">
+                Geospatial Map Discovery
+              </h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">
+                Query nearby approved spaces in real time using MongoDB
+                <code class="text-ink">2dsphere</code>
+                indexes with live PKR hourly markers across DHA, Gulberg, Bahria
+                Town, and Johar Town.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-line/70 flex items-center justify-between text-xs font-semibold text-muted"
+            >
+              <span>GET /api/spots/nearby</span>
+              <span class="pill-status pill-success">Active</span>
+            </div>
+          </article>
+
+          <article class="panel-card p-6 flex flex-col justify-between">
+            <div>
+              <div
+                class="w-11 h-11 rounded-control bg-infoBg text-route flex items-center justify-center mb-5"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ink">
+                OSRM Turn-by-Turn Routing
+              </h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">
+                Draws live road-network polylines in signature route blue (<code
+                  class="text-route font-semibold"
+                  >#3344B7</code
+                >) with real driving distance and ETA directly inside the
+                interactive map sheet.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-line/70 flex items-center justify-between text-xs font-semibold text-muted"
+            >
+              <span>OSRM + OpenStreetMap</span>
+              <span class="pill-status pill-info">Live ETA</span>
+            </div>
+          </article>
+
+          <article class="panel-card p-6 flex flex-col justify-between">
+            <div>
+              <div
+                class="w-11 h-11 rounded-control bg-successBg text-success flex items-center justify-center mb-5"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <rect x="2.5" y="5.5" width="19" height="13" rx="2.5" />
+                  <path stroke-linecap="round" d="M2.5 10h19M7 15h3" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ink">
+                M-Wallet Escrow Adapter
+              </h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">
+                JazzCash &amp; EasyPaisa sandbox checkout validates Pakistani
+                wallet numbers and M-PINs, holding funds in escrow and
+                calculating the 90% host / 10% platform split automatically.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-line/70 flex items-center justify-between text-xs font-semibold text-muted"
+            >
+              <span>POST /api/bookings/:id/pay</span>
+              <span class="pill-status pill-success">Escrow</span>
+            </div>
+          </article>
+
+          <article class="panel-card p-6 flex flex-col justify-between">
+            <div>
+              <div
+                class="w-11 h-11 rounded-control bg-warningBg text-warning flex items-center justify-center mb-5"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ink">
+                Real-Time Socket.io Lifecycle
+              </h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">
+                Pushes instant state transitions—<code class="text-ink"
+                  >Pending</code
+                >, <code class="text-ink">Approved</code>,
+                <code class="text-ink">Active</code>, and
+                <code class="text-ink">Completed</code>—between driver and host
+                with an automated 15-minute expiry worker.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-line/70 flex items-center justify-between text-xs font-semibold text-muted"
+            >
+              <span>Socket.io v4.8</span>
+              <span class="pill-status pill-warning">15m TTL</span>
+            </div>
+          </article>
+
+          <article class="panel-card p-6 flex flex-col justify-between">
+            <div>
+              <div
+                class="w-11 h-11 rounded-control bg-recessed text-ink border border-line flex items-center justify-center mb-5"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9.5 12l1.8 1.8 3.5-3.8"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ink">CNIC KYC Verification</h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">
+                Drivers and hosts upload CNIC imagery securely via Cloudinary;
+                platform administrators inspect and approve identities in the
+                dedicated Verification Queue.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-line/70 flex items-center justify-between text-xs font-semibold text-muted"
+            >
+              <span>Cloudinary + RBAC</span>
+              <span class="pill-status pill-success">Verified</span>
+            </div>
+          </article>
+
+          <article class="panel-card p-6 flex flex-col justify-between">
+            <div>
+              <div
+                class="w-11 h-11 rounded-control bg-recessed text-ink border border-line flex items-center justify-center mb-5"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M14 3v5h5M9 13h6M9 17h4"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ink">On-Device PDF Invoices</h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">
+                Generates clean, shareable booking receipts with transaction
+                references, timestamps, spot coordinates, and exact PKR totals
+                using <code class="text-ink">expo-print</code> and
+                <code class="text-ink">expo-sharing</code>.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-line/70 flex items-center justify-between text-xs font-semibold text-muted"
+            >
+              <span>invoicePdf.js</span>
+              <span class="pill-status pill-info">PDF Export</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works + Mobile App Preview -->
+    <section id="how" class="py-20 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto shell-frame p-6 sm:p-10 lg:p-12">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <!-- Steps -->
+          <div class="lg:col-span-6">
+            <span class="pill-status pill-success">Mobile App Experience</span>
+            <h2
+              class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink"
+            >
+              From search to parked in four clean steps.
+            </h2>
+            <p class="mt-3 text-muted text-base leading-relaxed">
+              Designed in a calm stone-and-white palette with high-contrast
+              electric yellow actions so drivers can confirm a space at a
+              glance—even in bright daylight.
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <div class="panel-card p-5 flex gap-4 items-start">
+                <span
+                  class="w-9 h-9 rounded-full bg-brand text-onBrand font-extrabold text-sm flex items-center justify-center shrink-0"
+                  >01</span
+                >
+                <div>
+                  <h3 class="font-bold text-ink">Discover Nearby Spots</h3>
+                  <p class="mt-1 text-sm text-muted">
+                    Open the Explore map to see live approved spaces around your
+                    GPS pin with hourly PKR rates and availability windows.
+                  </p>
+                </div>
+              </div>
+
+              <div class="panel-card p-5 flex gap-4 items-start">
+                <span
+                  class="w-9 h-9 rounded-full bg-recessed border border-line text-ink font-extrabold text-sm flex items-center justify-center shrink-0"
+                  >02</span
+                >
+                <div>
+                  <h3 class="font-bold text-ink">
+                    Request &amp; Lock a Time Slot
+                  </h3>
+                  <p class="mt-1 text-sm text-muted">
+                    Select start and end times against the spot's live schedule;
+                    the host receives an instant Socket.io request to approve.
+                  </p>
+                </div>
+              </div>
+
+              <div class="panel-card p-5 flex gap-4 items-start">
+                <span
+                  class="w-9 h-9 rounded-full bg-recessed border border-line text-ink font-extrabold text-sm flex items-center justify-center shrink-0"
+                  >03</span
+                >
+                <div>
+                  <h3 class="font-bold text-ink">
+                    Pay via JazzCash or EasyPaisa
+                  </h3>
+                  <p class="mt-1 text-sm text-muted">
+                    Complete sandbox M-Wallet checkout within the 15-minute hold
+                    window to lock funds in escrow and receive a digital
+                    receipt.
+                  </p>
+                </div>
+              </div>
+
+              <div class="panel-card p-5 flex gap-4 items-start">
+                <span
+                  class="w-9 h-9 rounded-full bg-recessed border border-line text-ink font-extrabold text-sm flex items-center justify-center shrink-0"
+                  >04</span
+                >
+                <div>
+                  <h3 class="font-bold text-ink">
+                    Follow OSRM Route &amp; Check In
+                  </h3>
+                  <p class="mt-1 text-sm text-muted">
+                    Navigate along the blue OSRM route, tap Check In upon
+                    arrival, and check out when leaving to release host
+                    settlement.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="flex gap-3 items-start">
-            <div class="w-9 h-9 shrink-0 bg-surface2 border border-border2 rounded-lg flex items-center justify-center text-base">📊</div>
-            <div>
-              <h4 class="font-syne text-[0.95rem] font-bold mb-1">Demand Prediction</h4>
-              <p class="text-[0.82rem] text-text2">High-demand zones and peak hours are analyzed to suggest pre-booking when supply is expected to tighten.</p>
-            </div>
-          </div>
-          <div class="flex gap-3 items-start">
-            <div class="w-9 h-9 shrink-0 bg-surface2 border border-border2 rounded-lg flex items-center justify-center text-base">🔒</div>
-            <div>
-              <h4 class="font-syne text-[0.95rem] font-bold mb-1">Safety Scoring</h4>
-              <p class="text-[0.82rem] text-text2">Each space gets a 1-10 Safety Index based on CCTV coverage, lighting, review history, and community reports.</p>
+
+          <!-- Faithful Mobile App UI Mockup -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div
+              class="w-full max-w-[360px] bg-ink rounded-[2.6rem] p-3 shadow-panel"
+            >
+              <div
+                class="bg-canvas rounded-[2.1rem] overflow-hidden border border-line/40"
+              >
+                <!-- Phone Status Bar -->
+                <div
+                  class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-semibold text-ink bg-surface/80"
+                >
+                  <span>9:41</span>
+                  <div class="w-20 h-4 rounded-full bg-ink/90"></div>
+                  <span>5G · 94%</span>
+                </div>
+
+                <!-- Map Viewport -->
+                <div
+                  class="relative h-64 map-grid bg-[#E6E8E2] overflow-hidden"
+                >
+                  <!-- Search Pill -->
+                  <div
+                    class="absolute top-3 left-3 right-3 z-10 bg-surface border border-line rounded-full px-3.5 py-2 flex items-center gap-2.5 shadow-float"
+                  >
+                    <span
+                      class="w-6 h-6 rounded-md bg-brand text-onBrand font-extrabold text-xs grid place-items-center"
+                      >P</span
+                    >
+                    <span class="text-xs font-medium text-muted truncate"
+                      >DHA Phase 5, Lahore</span
+                    >
+                    <span
+                      class="ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full bg-recessed text-ink border border-line"
+                      >Filters</span
+                    >
+                  </div>
+
+                  <!-- OSRM Route Polyline -->
+                  <svg
+                    class="absolute inset-0 w-full h-full"
+                    viewBox="0 0 340 256"
+                    fill="none"
+                  >
+                    <path
+                      d="M78 192 C115 182, 132 145, 168 134 C204 123, 224 114, 248 92"
+                      stroke="#3344B7"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+
+                  <!-- Driver Location Dot -->
+                  <div class="absolute left-[72px] top-[186px]">
+                    <span
+                      class="absolute left-1/2 top-1/2 w-8 h-8 rounded-full bg-route/30 animate-ripple"
+                    ></span>
+                    <span
+                      class="relative block w-3.5 h-3.5 rounded-full bg-route border-2 border-surface shadow"
+                    ></span>
+                  </div>
+
+                  <!-- Secondary Price Pin -->
+                  <div
+                    class="absolute left-[118px] top-[98px] bg-surface border border-line text-ink text-[11px] font-bold px-2.5 py-1 rounded-full shadow-float"
+                  >
+                    PKR 100
+                  </div>
+
+                  <!-- Selected Yellow Pin -->
+                  <div
+                    class="absolute left-[216px] top-[72px] bg-brand text-onBrand text-[11px] font-extrabold px-3 py-1 rounded-full shadow-panel border border-ink/15"
+                  >
+                    PKR 150
+                  </div>
+
+                  <!-- Route ETA Pill -->
+                  <div
+                    class="absolute bottom-3 left-3 bg-surface/95 border border-line rounded-full px-3 py-1 text-[11px] font-semibold text-route shadow-float"
+                  >
+                    OSRM · 0.6 km · 3 min
+                  </div>
+                </div>
+
+                <!-- Bottom Sheet Card -->
+                <div
+                  class="bg-surface p-4 rounded-t-[1.5rem] -mt-3 relative border-t border-line"
+                >
+                  <div class="w-10 h-1 rounded-full bg-line mx-auto mb-3"></div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span
+                        class="pill-status pill-success text-[10px] py-0.5 px-2"
+                        >Approved · Active</span
+                      >
+                      <h4 class="mt-1.5 text-sm font-extrabold text-ink">
+                        14B Sunset Blvd, DHA Phase 5
+                      </h4>
+                      <p class="text-[11px] text-muted">
+                        Host: Ali Raza · Every day · 24 hours
+                      </p>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <p class="text-base font-extrabold text-ink">PKR 150</p>
+                      <p class="text-[10px] text-muted">per hour</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+                    <div
+                      class="bg-recessed rounded-control px-3 py-2 border border-line/60"
+                    >
+                      <span class="text-muted block">Distance</span>
+                      <strong class="text-ink">600 m via OSRM</strong>
+                    </div>
+                    <div
+                      class="bg-recessed rounded-control px-3 py-2 border border-line/60"
+                    >
+                      <span class="text-muted block">Payment</span>
+                      <strong class="text-ink">JazzCash / EasyPaisa</strong>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 flex items-center gap-2">
+                    <span
+                      class="btn-brand flex-1 text-center py-2.5 text-xs font-bold"
+                      >Request Spot</span
+                    >
+                    <span
+                      class="w-9 h-9 rounded-full border border-line bg-recessed grid place-items-center text-ink"
+                    >
+                      <svg
+                        class="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M7 17L17 7M9 7h8v8"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Bottom Tab Bar -->
+                <div
+                  class="bg-surface border-t border-line px-4 py-2.5 flex items-center justify-around text-[10px] font-semibold text-muted"
+                >
+                  <span class="text-ink font-bold">Explore</span>
+                  <span>Bookings</span>
+                  <span>Host</span>
+                  <span>Profile</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div>
-        <div class="bg-surface border border-border2 rounded-2xl p-6">
-          <div class="text-[0.72rem] text-text3 uppercase tracking-wide font-semibold mb-4">AI Recommendation Engine</div>
+    <!-- Dual Role Section: Drivers & Hosts -->
+    <section id="roles" class="py-20 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="pill-status pill-info">Two-Sided Marketplace</span>
+          <h2
+            class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink"
+          >
+            Designed for drivers and driveway hosts alike.
+          </h2>
+        </div>
 
-          <div class="bg-bg rounded-lg p-3 border border-border1 mb-2.5 text-[0.82rem] text-text2">
-            <div class="text-[0.68rem] text-text3 mb-1 uppercase tracking-wide">User Context</div>
-            <div>Driver at DHA Phase 5 · Budget ≤ Rs 150/hr · Prefers covered & CCTV · Safety ≥ 7</div>
+        <div class="mt-12 grid lg:grid-cols-2 gap-6">
+          <!-- Drivers -->
+          <div class="panel-card p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="pill-status pill-info">For Drivers</span>
+                <span class="text-xs font-semibold text-muted"
+                  >Explore · Bookings · Profile</span
+                >
+              </div>
+              <h3 class="mt-4 text-2xl font-extrabold tracking-tight text-ink">
+                Skip circling congested blocks.
+              </h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">
+                Reserve an approved private space before you arrive in
+                high-density commercial zones like Gulberg III, DHA Phase 5,
+                Mall Road, and Bahria Town.
+              </p>
+              <ul class="mt-6 space-y-3 text-sm text-ink">
+                <li class="flex items-start gap-3">
+                  <span
+                    class="w-5 h-5 rounded-full bg-successBg text-success grid place-items-center shrink-0 mt-0.5 text-xs font-bold"
+                    >✓</span
+                  >
+                  <span
+                    >Filter live spots by distance, hourly PKR rate, and open
+                    availability windows.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="w-5 h-5 rounded-full bg-successBg text-success grid place-items-center shrink-0 mt-0.5 text-xs font-bold"
+                    >✓</span
+                  >
+                  <span
+                    >Preview real OSRM road routes and driving ETAs before
+                    sending a request.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="w-5 h-5 rounded-full bg-successBg text-success grid place-items-center shrink-0 mt-0.5 text-xs font-bold"
+                    >✓</span
+                  >
+                  <span
+                    >Pay securely via JazzCash or EasyPaisa sandbox escrow with
+                    instant PDF invoices.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="w-5 h-5 rounded-full bg-successBg text-success grid place-items-center shrink-0 mt-0.5 text-xs font-bold"
+                    >✓</span
+                  >
+                  <span
+                    >Track live booking status, check-in, check-out, and
+                    cancellations in one timeline.</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div
+              class="mt-8 pt-5 border-t border-line flex items-center justify-between"
+            >
+              <span class="text-xs text-muted"
+                >Zero cash handling at the gate</span
+              >
+              <a href="#download" class="btn-brand px-5 py-2.5 text-xs"
+                >Start Parking</a
+              >
+            </div>
           </div>
 
-          <div class="bg-[rgba(74,222,128,0.05)] rounded-lg p-3 border border-[rgba(74,222,128,0.15)] text-[0.82rem]">
-            <div class="text-[0.68rem] text-green1 mb-2 uppercase tracking-wide font-semibold">✦ AI Suggestions</div>
-            
-            <div class="flex justify-between items-center py-2 border-b border-border1">
+          <!-- Hosts -->
+          <div class="panel-card p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="pill-status pill-success">For Hosts</span>
+                <span class="text-xs font-semibold text-muted"
+                  >Host Tab · Earnings · Controls</span
+                >
+              </div>
+              <h3 class="mt-4 text-2xl font-extrabold tracking-tight text-ink">
+                Turn idle driveways into steady income.
+              </h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">
+                List residential driveways, plaza bays, or university-adjacent
+                parking in minutes while keeping full control over hours,
+                pricing, and incoming requests.
+              </p>
+              <ul class="mt-6 space-y-3 text-sm text-ink">
+                <li class="flex items-start gap-3">
+                  <span
+                    class="w-5 h-5 rounded-full bg-successBg text-success grid place-items-center shrink-0 mt-0.5 text-xs font-bold"
+                    >✓</span
+                  >
+                  <span
+                    >Upload up to 5 real spot photos via Cloudinary and drop
+                    exact GPS coordinates.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="w-5 h-5 rounded-full bg-successBg text-success grid place-items-center shrink-0 mt-0.5 text-xs font-bold"
+                    >✓</span
+                  >
+                  <span
+                    >Configure custom weekly schedules, hourly rates, and
+                    one-tap active/inactive toggles.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="w-5 h-5 rounded-full bg-successBg text-success grid place-items-center shrink-0 mt-0.5 text-xs font-bold"
+                    >✓</span
+                  >
+                  <span
+                    >Accept or decline incoming driver requests in real time via
+                    Socket.io alerts.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="w-5 h-5 rounded-full bg-successBg text-success grid place-items-center shrink-0 mt-0.5 text-xs font-bold"
+                    >✓</span
+                  >
+                  <span
+                    >Keep 90% of every completed booking with transparent ledger
+                    records.</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div
+              class="mt-8 pt-5 border-t border-line flex items-center justify-between"
+            >
+              <span class="text-xs text-muted">CNIC-verified drivers only</span>
+              <a href="#download" class="btn-secondary px-5 py-2.5 text-xs"
+                >List Your Space</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Escrow & Routing Deep-Dive (Grounded Replacement for unbuilt AI section) -->
+    <section id="escrow" class="py-20 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <span class="pill-status pill-warning"
+            >Escrow &amp; Settlement Engine</span
+          >
+          <h2
+            class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink"
+          >
+            Transparent M-Wallet escrow built for Pakistan.
+          </h2>
+          <p class="mt-3 text-muted text-base leading-relaxed">
+            PeerPark's
+            <code class="text-ink font-semibold">paymentGatewayService.js</code>
+            implements a deterministic JazzCash &amp; EasyPaisa sandbox adapter
+            with Pakistani wallet regex validation, M-PIN edge-case simulation,
+            and automatic 90/10 split accounting.
+          </p>
+
+          <div class="mt-7 grid sm:grid-cols-2 gap-4">
+            <div class="panel-card p-5">
+              <p
+                class="text-xs font-semibold text-muted uppercase tracking-wider"
+              >
+                Wallet Validation
+              </p>
+              <p class="mt-1.5 text-sm font-bold text-ink">
+                03XX-XXXXXXX Format
+              </p>
+              <p class="mt-1 text-xs text-muted">
+                Validates Pakistani mobile wallet prefixes before initiating
+                sandbox authorization.
+              </p>
+            </div>
+            <div class="panel-card p-5">
+              <p
+                class="text-xs font-semibold text-muted uppercase tracking-wider"
+              >
+                Deterministic QA
+              </p>
+              <p class="mt-1.5 text-sm font-bold text-ink">M-PIN Fault Hooks</p>
+              <p class="mt-1 text-xs text-muted">
+                M-PIN <code class="text-ink">0000</code> simulates HTTP 402
+                insufficient funds; <code class="text-ink">9999</code> simulates
+                HTTP 503 gateway timeout.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Escrow & PDF Receipt Card -->
+        <div class="lg:col-span-6">
+          <div class="panel-card p-6 sm:p-8 shadow-panel">
+            <div
+              class="flex items-center justify-between pb-5 border-b border-line"
+            >
+              <div class="flex items-center gap-3">
+                <span class="brand-mark text-base w-9 h-9">P</span>
+                <div>
+                  <p class="text-sm font-extrabold text-ink">
+                    Escrow Payment Receipt
+                  </p>
+                  <p class="text-xs text-muted">
+                    TXN-JC-20261214-8841 · JazzCash Sandbox
+                  </p>
+                </div>
+              </div>
+              <span class="pill-status pill-success">Paid · Escrow</span>
+            </div>
+
+            <div class="py-5 space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-muted">Parking Spot</span>
+                <span class="font-semibold text-ink text-right"
+                  >Tech Park Block C, Gulberg III</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span class="text-muted">Duration &amp; Rate</span>
+                <span class="font-semibold text-ink">3 hrs × PKR 200 / hr</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-muted">Host Net Payout (90%)</span>
+                <span class="font-semibold text-success">PKR 540</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-muted">Platform Commission (10%)</span>
+                <span class="font-semibold text-ink">PKR 60</span>
+              </div>
+            </div>
+
+            <div
+              class="pt-4 border-t border-line flex items-center justify-between"
+            >
               <div>
-                <div class="font-medium text-[0.82rem]">Raza's Covered Garage</div>
-                <div class="text-[0.7rem] text-text3 mt-0.5">0.2 km · Rs 120/hr · CCTV · Covered</div>
+                <p class="text-xs text-muted">Total Settled</p>
+                <p class="text-2xl font-extrabold tracking-tight text-ink">
+                  PKR 600
+                </p>
               </div>
-              <div class="text-[0.72rem] text-green1 font-bold bg-[rgba(74,222,128,0.08)] px-2 py-0.5 rounded">9.2 / 10</div>
-            </div>
-            
-            <div class="flex justify-between items-center py-2 border-b border-border1">
-              <div>
-                <div class="font-medium text-[0.82rem]">Model Town Driveway</div>
-                <div class="text-[0.7rem] text-text3 mt-0.5">0.5 km · Rs 100/hr · CCTV · Gated</div>
-              </div>
-              <div class="text-[0.72rem] text-green1 font-bold bg-[rgba(74,222,128,0.08)] px-2 py-0.5 rounded">8.7 / 10</div>
-            </div>
-            
-            <div class="flex justify-between items-center pt-2">
-              <div>
-                <div class="font-medium text-[0.82rem]">Gulberg Commercial Spot</div>
-                <div class="text-[0.7rem] text-text3 mt-0.5">0.8 km · Rs 80/hr · Monitored</div>
-              </div>
-              <div class="text-[0.72rem] text-green1 font-bold bg-[rgba(74,222,128,0.08)] px-2 py-0.5 rounded">7.9 / 10</div>
-            </div>
-          </div>
-
-          <div class="mt-3 text-[0.72rem] text-text3 text-center">
-            Based on 14 past sessions · Updated in real time
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="admin" class="py-24 px-[5%] bg-bg">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center max-w-7xl mx-auto">
-      <div class="order-2 md:order-1">
-        <div class="bg-surface border border-border2 rounded-2xl overflow-hidden">
-          <div class="bg-bg px-4 py-3 border-b border-border1 text-[0.78rem] font-semibold text-text2 flex items-center gap-1.5">
-            <div class="w-1.5 h-1.5 rounded-full bg-red1"></div>
-            <div class="w-1.5 h-1.5 rounded-full bg-amber1"></div>
-            <div class="w-1.5 h-1.5 rounded-full bg-green1"></div>
-            <span class="ml-1">PeerPark Admin Dashboard</span>
-          </div>
-          <div class="p-5">
-            <div class="grid grid-cols-3 gap-2 mb-4">
-              <div class="bg-bg border border-border1 rounded-lg p-2.5">
-                <div class="font-syne text-xl font-extrabold text-green1">142</div>
-                <div class="text-[0.62rem] text-text3 mt-0.5 uppercase tracking-wide">Active Listings</div>
-              </div>
-              <div class="bg-bg border border-border1 rounded-lg p-2.5">
-                <div class="font-syne text-xl font-extrabold text-amber1">17</div>
-                <div class="text-[0.62rem] text-text3 mt-0.5 uppercase tracking-wide">Pending Review</div>
-              </div>
-              <div class="bg-bg border border-border1 rounded-lg p-2.5">
-                <div class="font-syne text-xl font-extrabold text-red1">3</div>
-                <div class="text-[0.62rem] text-text3 mt-0.5 uppercase tracking-wide">Open Disputes</div>
-              </div>
-            </div>
-
-            <table class="w-full border-collapse text-[0.75rem]">
-              <thead>
-                <tr>
-                  <th class="text-left text-text3 px-2 py-1.5 border-b border-border1 font-medium text-[0.68rem] uppercase tracking-wide">Host</th>
-                  <th class="text-left text-text3 px-2 py-1.5 border-b border-border1 font-medium text-[0.68rem] uppercase tracking-wide">Listing</th>
-                  <th class="text-left text-text3 px-2 py-1.5 border-b border-border1 font-medium text-[0.68rem] uppercase tracking-wide">Submitted</th>
-                  <th class="text-left text-text3 px-2 py-1.5 border-b border-border1 font-medium text-[0.68rem] uppercase tracking-wide">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="px-2 py-2 border-b border-border1 text-text2">Hassan M.</td>
-                  <td class="px-2 py-2 border-b border-border1 text-text2">DHA Driveway</td>
-                  <td class="px-2 py-2 border-b border-border1 text-text2">Today</td>
-                  <td class="px-2 py-2 border-b border-border1 text-text2"><span class="inline-block px-2 py-0.5 rounded font-semibold text-[0.65rem] bg-amber1/10 text-amber1 border border-amber1/20">Pending</span></td>
-                </tr>
-                <tr>
-                  <td class="px-2 py-2 border-b border-border1 text-text2">Ayesha K.</td>
-                  <td class="px-2 py-2 border-b border-border1 text-text2">Gulberg Garage</td>
-                  <td class="px-2 py-2 border-b border-border1 text-text2">Yesterday</td>
-                  <td class="px-2 py-2 border-b border-border1 text-text2"><span class="inline-block px-2 py-0.5 rounded font-semibold text-[0.65rem] bg-green1/10 text-green1 border border-green1/20">Approved</span></td>
-                </tr>
-                <tr>
-                  <td class="px-2 py-2 border-b border-border1 text-text2">Bilal R.</td>
-                  <td class="px-2 py-2 border-b border-border1 text-text2">Model Town Spot</td>
-                  <td class="px-2 py-2 border-b border-border1 text-text2">Jan 20</td>
-                  <td class="px-2 py-2 border-b border-border1 text-text2"><span class="inline-block px-2 py-0.5 rounded font-semibold text-[0.65rem] bg-green1/10 text-green1 border border-green1/20">Approved</span></td>
-                </tr>
-                <tr>
-                  <td class="px-2 py-2 text-text2">Zara S.</td>
-                  <td class="px-2 py-2 text-text2">Johar Town Spot</td>
-                  <td class="px-2 py-2 text-text2">Jan 19</td>
-                  <td class="px-2 py-2 text-text2"><span class="inline-block px-2 py-0.5 rounded font-semibold text-[0.65rem] bg-red1/10 text-red1 border border-red1/20">Rejected</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="order-1 md:order-2">
-        <div class="text-[0.72rem] font-semibold tracking-widest uppercase text-green1 mb-3">Platform governance</div>
-        <h2 class="font-syne text-[clamp(1.8rem,4vw,3rem)] font-extrabold tracking-tight text-text1 mb-4">Admin control at every layer</h2>
-        <p class="text-text2 font-light text-base mb-6">The web-based admin panel gives full visibility and control over platform operations — from host verification to dispute resolution.</p>
-
-        <div class="flex flex-col gap-4">
-          <div class="flex gap-3 items-start">
-            <div class="w-8 h-8 bg-surface2 border border-border2 rounded-lg flex items-center justify-center shrink-0 text-[0.85rem]">✅</div>
-            <div>
-              <div class="font-semibold text-[0.9rem] mb-0.5">Host Verification & Approval</div>
-              <div class="text-[0.8rem] text-text2">No spot goes live without admin review. Ownership declarations are checked before activation.</div>
-            </div>
-          </div>
-          <div class="flex gap-3 items-start">
-            <div class="w-8 h-8 bg-surface2 border border-border2 rounded-lg flex items-center justify-center shrink-0 text-[0.85rem]">🔍</div>
-            <div>
-              <div class="font-semibold text-[0.9rem] mb-0.5">Activity Monitoring</div>
-              <div class="text-[0.8rem] text-text2">Real-time dashboard tracks bookings, payments, and user activity across the platform.</div>
-            </div>
-          </div>
-          <div class="flex gap-3 items-start">
-            <div class="w-8 h-8 bg-surface2 border border-border2 rounded-lg flex items-center justify-center shrink-0 text-[0.85rem]">⚖️</div>
-            <div>
-              <div class="font-semibold text-[0.9rem] mb-0.5">Dispute Resolution</div>
-              <div class="text-[0.8rem] text-text2">Structured workflow for handling conflicts between drivers and hosts with fair, transparent outcomes.</div>
-            </div>
-          </div>
-          <div class="flex gap-3 items-start">
-            <div class="w-8 h-8 bg-surface2 border border-border2 rounded-lg flex items-center justify-center shrink-0 text-[0.85rem]">🔐</div>
-            <div>
-              <div class="font-semibold text-[0.9rem] mb-0.5">Role-Based Access Control</div>
-              <div class="text-[0.8rem] text-text2">Strict RBAC separates driver, host, and admin permissions — no privilege escalation possible.</div>
+              <span
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-recessed border border-line text-xs font-semibold text-ink"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"
+                  />
+                </svg>
+                Export PDF Invoice
+              </span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="safety" class="py-24 px-[5%] bg-bg2">
-    <div class="text-[0.72rem] font-semibold tracking-widest uppercase text-green1 mb-3">Performance targets</div>
-    <h2 class="font-syne text-[clamp(1.8rem,4vw,3rem)] font-extrabold tracking-tight text-text1 mb-4">Built to be fast, secure, and reliable</h2>
-    <p class="text-text2 font-light text-base mb-12">PeerPark is designed with strict SLAs and security-first architecture from the ground up.</p>
+    <!-- Admin Panel Showcase (Faithful Miniature of PeerParkAdmin) -->
+    <section id="admin" class="py-20 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl">
+          <span class="pill-status pill-info">Governance Portal</span>
+          <h2
+            class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink"
+          >
+            Icon-rail Admin Panel for real-time oversight.
+          </h2>
+          <p class="mt-3 text-muted text-base leading-relaxed">
+            Built with React 19, Vite 8, and Tailwind CSS v4. Administrators
+            review CNIC KYC queues, moderate Lahore parking listings with
+            one-click suspend and restore controls, and audit every escrow
+            transaction.
+          </p>
+        </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-7xl mx-auto">
-      <div class="bg-surface border border-border1 rounded-xl p-6 hover:border-border2 transition-colors">
-        <div class="font-syne text-[1.8rem] font-extrabold text-green1 mb-1">&lt; 3s</div>
-        <div class="text-[0.82rem] font-semibold text-text1 mb-1">Map load time</div>
-        <div class="text-[0.78rem] text-text3">Spot markers render in under 3 seconds after GPS query</div>
-      </div>
-      <div class="bg-surface border border-border1 rounded-xl p-6 hover:border-border2 transition-colors">
-        <div class="font-syne text-[1.8rem] font-extrabold text-green1 mb-1">&lt; 2s</div>
-        <div class="text-[0.82rem] font-semibold text-text1 mb-1">API response</div>
-        <div class="text-[0.78rem] text-text3">Backend responds to all requests within 2 seconds under load</div>
-      </div>
-      <div class="bg-surface border border-border1 rounded-xl p-6 hover:border-border2 transition-colors">
-        <div class="font-syne text-[1.8rem] font-extrabold text-green1 mb-1">99.5%</div>
-        <div class="text-[0.82rem] font-semibold text-text1 mb-1">Uptime SLA</div>
-        <div class="text-[0.78rem] text-text3">Cloud infrastructure availability guarantee per calendar month</div>
-      </div>
-      <div class="bg-surface border border-border1 rounded-xl p-6 hover:border-border2 transition-colors">
-        <div class="font-syne text-[1.8rem] font-extrabold text-green1 mb-1">TLS 1.3</div>
-        <div class="text-[0.82rem] font-semibold text-text1 mb-1">Encryption</div>
-        <div class="text-[0.78rem] text-text3">All client-server transmissions encrypted with latest TLS</div>
-      </div>
-      <div class="bg-surface border border-border1 rounded-xl p-6 hover:border-border2 transition-colors">
-        <div class="font-syne text-[1.8rem] font-extrabold text-green1 mb-1">bcrypt</div>
-        <div class="text-[0.82rem] font-semibold text-text1 mb-1">Password security</div>
-        <div class="text-[0.78rem] text-text3">All passwords hashed using bcrypt before database storage</div>
-      </div>
-      <div class="bg-surface border border-border1 rounded-xl p-6 hover:border-border2 transition-colors">
-        <div class="font-syne text-[1.8rem] font-extrabold text-green1 mb-1">Daily</div>
-        <div class="text-[0.82rem] font-semibold text-text1 mb-1">Backups</div>
-        <div class="text-[0.78rem] text-text3">Automated incremental database backups for zero data loss</div>
-      </div>
-    </div>
-  </section>
+        <!-- Authentic Admin Shell Preview -->
+        <div class="mt-10 shell-frame p-4 sm:p-6 shadow-panel">
+          <div class="flex flex-col md:flex-row gap-5">
+            <!-- Floating Icon Rail -->
+            <aside
+              class="flex md:flex-col items-center justify-between md:justify-start gap-3 md:w-14 shrink-0"
+            >
+              <span class="brand-mark">P</span>
+              <div
+                class="bg-surface border border-line rounded-full p-1.5 flex md:flex-col items-center gap-1.5 shadow-float"
+              >
+                <span
+                  class="w-9 h-9 rounded-full grid place-items-center text-muted"
+                  title="Dashboard"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                </span>
+                <span
+                  class="w-9 h-9 rounded-full bg-brand text-onBrand grid place-items-center shadow-float"
+                  title="Spot Management"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"
+                    />
+                    <circle cx="12" cy="11" r="2" />
+                  </svg>
+                </span>
+                <span
+                  class="w-9 h-9 rounded-full grid place-items-center text-muted"
+                  title="Verifications"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"
+                    />
+                  </svg>
+                </span>
+                <span
+                  class="w-9 h-9 rounded-full grid place-items-center text-muted"
+                  title="Bookings"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path stroke-linecap="round" d="M8 3v4M16 3v4M3 10h18" />
+                  </svg>
+                </span>
+              </div>
+              <span
+                class="hidden md:grid w-10 h-10 rounded-full bg-surface border border-line place-items-center text-muted shadow-float mt-auto"
+                title="Admin Profile"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path
+                    stroke-linecap="round"
+                    d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"
+                  />
+                </svg>
+              </span>
+            </aside>
 
-  <section id="download" class="bg-bg text-center py-24 px-[5%] border-t border-border1 relative overflow-hidden">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-[radial-gradient(ellipse,rgba(74,222,128,0.1)_0%,transparent_70%)] pointer-events-none"></div>
-    <div class="text-[0.72rem] font-semibold tracking-widest uppercase text-green1 mb-3 relative z-10">Get started</div>
-    <h2 class="font-syne text-[clamp(2rem,5vw,3.5rem)] font-extrabold tracking-tight mb-4 max-w-[600px] mx-auto relative z-10">Stop searching. <em class="not-italic text-green1">Start parking.</em></h2>
-    <p class="text-text2 mb-10 font-light relative z-10">PeerPark is available on Android and iOS. Join the waitlist and be the first to transform your parking experience.</p>
-    
-    <div class="flex flex-wrap justify-center gap-4 relative z-10">
-      <a href="#" class="bg-green1 text-[#0a1a0a] px-8 py-3.5 rounded-lg font-syne font-bold text-[0.95rem] hover:-translate-y-0.5 hover:bg-accent transition-all">
-        Download The App
-      </a>
-    </div>
-  </section>
+            <!-- Main Admin Content -->
+            <div class="flex-1 min-w-0">
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 mb-4"
+              >
+                <div>
+                  <h3 class="text-2xl font-extrabold tracking-tight text-ink">
+                    Spot Management
+                  </h3>
+                  <p class="text-xs text-muted">
+                    Review parking listings, availability, and host details.
+                  </p>
+                </div>
+                <span
+                  class="btn-brand px-4 py-2 text-xs inline-flex items-center gap-1.5"
+                >
+                  <span>+ Add spot</span>
+                </span>
+              </div>
 
-  <footer class="bg-bg2 border-t border-border1 py-8 px-[5%] flex justify-between items-center text-[0.8rem] color-text3 flex-wrap gap-4">
-    <div class="font-syne font-extrabold text-green1 text-base"><a href="#" class="text-green1">Peer<em class="text-text1">Park</em></a></div>
-    <div class="text-text3">BSCS Computer Science · UOL · Spring 2023 - 2027</div>
-  </footer>
-  <script src="script.js"></script>
-</body>
+              <div class="panel-card overflow-hidden">
+                <div
+                  class="px-5 py-4 border-b border-line flex items-center justify-between"
+                >
+                  <div>
+                    <p class="text-sm font-bold text-ink">Parking listings</p>
+                    <p class="text-xs text-muted">Live Lahore directory</p>
+                  </div>
+                  <span class="pill-status pill-success">API Connected</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table
+                    class="w-full text-left border-collapse text-xs sm:text-sm"
+                  >
+                    <thead>
+                      <tr
+                        class="border-b border-line text-[11px] font-semibold text-muted bg-recessed/60"
+                      >
+                        <th class="py-3 px-5">Parking spot</th>
+                        <th class="py-3 px-4">Host</th>
+                        <th class="py-3 px-4">Hourly rate</th>
+                        <th class="py-3 px-4">Status</th>
+                        <th class="py-3 px-5 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-line/70">
+                      <tr>
+                        <td class="py-3.5 px-5">
+                          <p class="font-bold text-ink">UOL Khan Parking</p>
+                          <p class="text-[11px] text-muted">Inactive listing</p>
+                        </td>
+                        <td class="py-3.5 px-4">
+                          <p class="font-medium text-ink">Ali Raza</p>
+                          <p class="text-[11px] text-muted">
+                            host.ali@peerpark.com
+                          </p>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-ink">
+                          PKR 100
+                        </td>
+                        <td class="py-3.5 px-4">
+                          <span class="pill-status pill-danger">Suspended</span>
+                        </td>
+                        <td class="py-3.5 px-5 text-right">
+                          <span class="inline-flex items-center gap-1.5">
+                            <span
+                              class="w-7 h-7 rounded-full bg-successBg text-success grid place-items-center text-[11px] font-bold"
+                              title="Restore listing"
+                              >↺</span
+                            >
+                            <span
+                              class="w-7 h-7 rounded-full bg-dangerBg text-danger grid place-items-center text-[11px] font-bold"
+                              title="Delete listing"
+                              >×</span
+                            >
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-3.5 px-5">
+                          <p class="font-bold text-ink">Fortress CMA Complex</p>
+                          <p class="text-[11px] text-muted">Active listing</p>
+                        </td>
+                        <td class="py-3.5 px-4">
+                          <p class="font-medium text-ink">Ali Raza</p>
+                          <p class="text-[11px] text-muted">
+                            host.ali@peerpark.com
+                          </p>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-ink">
+                          PKR 150
+                        </td>
+                        <td class="py-3.5 px-4">
+                          <span class="pill-status pill-success">Approved</span>
+                        </td>
+                        <td class="py-3.5 px-5 text-right">
+                          <span class="inline-flex items-center gap-1.5">
+                            <span
+                              class="w-7 h-7 rounded-full bg-warningBg text-warning grid place-items-center text-[11px] font-bold"
+                              title="Suspend listing"
+                              >⊘</span
+                            >
+                            <span
+                              class="w-7 h-7 rounded-full bg-dangerBg text-danger grid place-items-center text-[11px] font-bold"
+                              title="Delete listing"
+                              >×</span
+                            >
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-3.5 px-5">
+                          <p class="font-bold text-ink">
+                            14B Sunset Blvd, DHA Phase 5, Lahore
+                          </p>
+                          <p class="text-[11px] text-muted">Active listing</p>
+                        </td>
+                        <td class="py-3.5 px-4">
+                          <p class="font-medium text-ink">Ali Raza</p>
+                          <p class="text-[11px] text-muted">
+                            host.ali@peerpark.com
+                          </p>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-ink">
+                          PKR 150
+                        </td>
+                        <td class="py-3.5 px-4">
+                          <span class="pill-status pill-success">Approved</span>
+                        </td>
+                        <td class="py-3.5 px-5 text-right">
+                          <span class="inline-flex items-center gap-1.5">
+                            <span
+                              class="w-7 h-7 rounded-full bg-warningBg text-warning grid place-items-center text-[11px] font-bold"
+                              >⊘</span
+                            >
+                            <span
+                              class="w-7 h-7 rounded-full bg-dangerBg text-danger grid place-items-center text-[11px] font-bold"
+                              >×</span
+                            >
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-3.5 px-5">
+                          <p class="font-bold text-ink">
+                            Tech Park Block C, Main Blvd, Gulberg III, Lahore
+                          </p>
+                          <p class="text-[11px] text-muted">Active listing</p>
+                        </td>
+                        <td class="py-3.5 px-4">
+                          <p class="font-medium text-ink">Ali Raza</p>
+                          <p class="text-[11px] text-muted">
+                            host.ali@peerpark.com
+                          </p>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-ink">
+                          PKR 200
+                        </td>
+                        <td class="py-3.5 px-4">
+                          <span class="pill-status pill-success">Approved</span>
+                        </td>
+                        <td class="py-3.5 px-5 text-right">
+                          <span class="inline-flex items-center gap-1.5">
+                            <span
+                              class="w-7 h-7 rounded-full bg-warningBg text-warning grid place-items-center text-[11px] font-bold"
+                              >⊘</span
+                            >
+                            <span
+                              class="w-7 h-7 rounded-full bg-dangerBg text-danger grid place-items-center text-[11px] font-bold"
+                              >×</span
+                            >
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Real Admin Modules -->
+        <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="panel-card p-5">
+            <p class="text-xs font-semibold text-muted">/dashboard</p>
+            <h4 class="mt-1 font-bold text-ink">Operations Overview</h4>
+            <p class="mt-1 text-xs text-muted">
+              Live user, listing, verification, and revenue metrics at a glance.
+            </p>
+          </div>
+          <div class="panel-card p-5">
+            <p class="text-xs font-semibold text-muted">/spots</p>
+            <h4 class="mt-1 font-bold text-ink">Spot Moderation</h4>
+            <p class="mt-1 text-xs text-muted">
+              Inspect Cloudinary galleries, add spots, suspend, restore, or
+              delete.
+            </p>
+          </div>
+          <div class="panel-card p-5">
+            <p class="text-xs font-semibold text-muted">/verifications</p>
+            <h4 class="mt-1 font-bold text-ink">CNIC KYC Queue</h4>
+            <p class="mt-1 text-xs text-muted">
+              Approve or manage driver and host identity documents before
+              access.
+            </p>
+          </div>
+          <div class="panel-card p-5">
+            <p class="text-xs font-semibold text-muted">/bookings</p>
+            <h4 class="mt-1 font-bold text-ink">Booking &amp; Escrow Ledger</h4>
+            <p class="mt-1 text-xs text-muted">
+              Slide-over drawer with payment status, 90/10 split, and
+              timestamps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & Security -->
+    <section id="safety" class="py-20 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl">
+          <span class="pill-status pill-success">System Architecture</span>
+          <h2
+            class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink"
+          >
+            Modern full-stack foundation, built for reliability.
+          </h2>
+        </div>
+
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="panel-card p-5">
+            <p
+              class="text-xs font-semibold text-muted uppercase tracking-wider"
+            >
+              Mobile Client
+            </p>
+            <h3 class="mt-1.5 text-base font-bold text-ink">
+              Expo 58 &amp; React Native
+            </h3>
+            <p class="mt-1.5 text-xs text-muted leading-relaxed">
+              Expo Router, NativeWind 4,
+              <code class="text-ink">react-native-maps</code>,
+              <code class="text-ink">expo-location</code>, and
+              <code class="text-ink">expo-secure-store</code>.
+            </p>
+          </div>
+          <div class="panel-card p-5">
+            <p
+              class="text-xs font-semibold text-muted uppercase tracking-wider"
+            >
+              Admin Web Portal
+            </p>
+            <h3 class="mt-1.5 text-base font-bold text-ink">
+              React 19 &amp; Vite 8
+            </h3>
+            <p class="mt-1.5 text-xs text-muted leading-relaxed">
+              Tailwind CSS v4, React Router 7, Lucide icons, and token-matched
+              light-mode governance drawers.
+            </p>
+          </div>
+          <div class="panel-card p-5">
+            <p
+              class="text-xs font-semibold text-muted uppercase tracking-wider"
+            >
+              Backend API
+            </p>
+            <h3 class="mt-1.5 text-base font-bold text-ink">
+              Node.js &amp; Express 5
+            </h3>
+            <p class="mt-1.5 text-xs text-muted leading-relaxed">
+              Modular ESM controllers, Socket.io 4.8 real-time events, and a
+              15-minute booking auto-expiry worker.
+            </p>
+          </div>
+          <div class="panel-card p-5">
+            <p
+              class="text-xs font-semibold text-muted uppercase tracking-wider"
+            >
+              Database
+            </p>
+            <h3 class="mt-1.5 text-base font-bold text-ink">
+              MongoDB Atlas &amp; Mongoose 9
+            </h3>
+            <p class="mt-1.5 text-xs text-muted leading-relaxed">
+              GeoJSON Point coordinates with
+              <code class="text-ink">2dsphere</code> indexing for sub-second
+              nearby queries.
+            </p>
+          </div>
+          <div class="panel-card p-5">
+            <p
+              class="text-xs font-semibold text-muted uppercase tracking-wider"
+            >
+              Authentication
+            </p>
+            <h3 class="mt-1.5 text-base font-bold text-ink">
+              JWT &amp; Bcrypt RBAC
+            </h3>
+            <p class="mt-1.5 text-xs text-muted leading-relaxed">
+              Hashed credentials, signed bearer tokens, and strict Driver, Host,
+              and Admin middleware guards.
+            </p>
+          </div>
+          <div class="panel-card p-5">
+            <p
+              class="text-xs font-semibold text-muted uppercase tracking-wider"
+            >
+              Media Storage
+            </p>
+            <h3 class="mt-1.5 text-base font-bold text-ink">
+              Cloudinary Pipeline
+            </h3>
+            <p class="mt-1.5 text-xs text-muted leading-relaxed">
+              Direct multipart uploads for multi-photo spot galleries and CNIC
+              verification documents.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section id="download" class="py-12 px-4 sm:px-6">
+      <div
+        class="max-w-7xl mx-auto bg-ink text-surface rounded-shell p-8 sm:p-14 shadow-panel"
+      >
+        <div
+          class="flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+        >
+          <div class="max-w-2xl">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-brand mb-4"
+            >
+              <span>PeerPark Ecosystem</span>
+            </div>
+            <h2
+              class="text-3xl sm:text-4xl font-extrabold tracking-tight text-surface"
+            >
+              Ready to park smarter across Lahore?
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-white/75 leading-relaxed">
+              Run the Expo Go mobile build, connect to the Node.js &amp; MongoDB
+              Atlas API, and manage listings in real time from the PeerPark
+              Admin Panel.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a href="#how" class="btn-brand px-7 py-3.5 text-sm text-center">
+              Preview Mobile App
+            </a>
+            <a
+              href="#admin"
+              class="px-7 py-3.5 text-sm text-center font-semibold rounded-full border border-white/25 text-surface hover:bg-white/10 transition-colors"
+            >
+              View Admin Demo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-10 pb-14 px-4 sm:px-6">
+      <div
+        class="max-w-7xl mx-auto border-t border-line pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+      >
+        <div class="flex items-center gap-3">
+          <span class="brand-mark">P</span>
+          <div>
+            <p class="text-sm font-extrabold text-ink">PeerPark</p>
+            <p class="text-xs text-muted">
+              Smart Peer-to-Peer Parking Application · Lahore, Pakistan
+            </p>
+          </div>
+        </div>
+
+        <div class="text-xs text-muted md:text-right leading-relaxed">
+          <p class="font-semibold text-ink">
+            Department of Computer Science &amp; IT — The University of Lahore
+            (BSCS Spring 2023–2027)
+          </p>
+          <p class="mt-0.5">
+            Supervised by Ma'am Saman Asad · Muhammad Hassan Jawad Mirza,
+            Abdullah Ehtisham &amp; Muhammad Fahad
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

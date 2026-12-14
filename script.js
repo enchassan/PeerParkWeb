@@ -1,28 +1,59 @@
 tailwind.config = {
-    theme: {
+  theme: {
     extend: {
-        colors: {
-        bg: '#0B0F0D',
-        bg2: '#111712',
-        bg3: '#161e17',
-        surface: '#1a2419',
-        surface2: '#1f2c1f',
-        border1: 'rgba(80,180,80,0.12)',
-        border2: 'rgba(80,180,80,0.22)',
-        green1: '#4ade80',
-        green2: '#22c55e',
-        greenDim: '#15803d',
-        text1: '#e8f5e9',
-        text2: '#9db89e',
-        text3: '#5a7a5c',
-        accent: '#a3e635',
-        red1: '#f87171',
-        amber1: '#fbbf24',
-        },
-        fontFamily: {
-        syne: ['Syne', 'sans-serif'],
-        dmsans: ['DM Sans', 'sans-serif'],
-        }
-    }
-    }
-}
+      colors: {
+        brand: '#FFFF00',
+        brandHover: '#ECEC00',
+        onBrand: '#171815',
+        canvas: '#F0F0EE',
+        shell: '#E9E9E5',
+        surface: '#FFFFFF',
+        recessed: '#F4F4F1',
+        ink: '#171815',
+        muted: '#555752',
+        line: '#D8D9D3',
+        outline: '#82847B',
+        route: '#3344B7',
+        success: '#176044',
+        successBg: '#E1F0E8',
+        warning: '#79500B',
+        warningBg: '#F7EDD8',
+        danger: '#9B3032',
+        dangerBg: '#F9E7E7',
+        info: '#344D89',
+        infoBg: '#E6EBF8',
+      },
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        control: '0.75rem',
+        panel: '1.625rem',
+        shell: '2.125rem',
+      },
+      boxShadow: {
+        float: '0 3px 8px rgb(23 24 21 / 6%)',
+        panel: '0 12px 32px rgb(23 24 21 / 7%)',
+      },
+    },
+  },
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileNav.classList.toggle('hidden');
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        mobileNav.classList.add('hidden');
+      });
+    });
+  }
+});
