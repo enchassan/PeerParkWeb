@@ -410,18 +410,6 @@
     >
       <div class="max-w-7xl mx-auto">
         <div class="max-w-3xl mx-auto text-center">
-          <div
-            class="inline-flex items-center gap-2.5 bg-surface border border-line rounded-full px-4 py-1.5 text-xs font-semibold text-muted shadow-float mb-6"
-          >
-            <span
-              class="w-2 h-2 rounded-full bg-success animate-pulse-dot"
-            ></span>
-            <span
-              >Lahore Peer-to-Peer Parking · OpenStreetMap &amp; OSRM
-              Build</span
-            >
-          </div>
-
           <h1
             class="text-4xl sm:text-6xl font-extrabold tracking-tight text-ink leading-[1.06]"
           >
@@ -548,7 +536,7 @@
           <p class="mt-3 text-muted text-base leading-relaxed">
             Built around a unified Node.js API, Expo mobile client, and React
             governance portal—no placeholder flows, every feature maps directly
-            to our production codebase.
+            to our production Phase-2 codebase.
           </p>
         </div>
 
@@ -868,36 +856,36 @@
             </div>
           </div>
 
-          <!-- Faithful Mobile App UI Mockup -->
+          <!-- Standardized Mobile App UI Mockup (9:19.5 Smartphone Proportion) -->
           <div class="lg:col-span-6 flex justify-center">
             <div
-              class="w-full max-w-[360px] bg-ink rounded-[2.6rem] p-3 shadow-panel"
+              class="w-[300px] sm:w-[312px] h-[640px] bg-ink rounded-[3rem] p-[11px] shadow-panel shrink-0"
             >
               <div
-                class="bg-canvas rounded-[2.1rem] overflow-hidden border border-line/40"
+                class="w-full h-full bg-canvas rounded-[2.35rem] overflow-hidden border border-line/40 flex flex-col"
               >
                 <!-- Phone Status Bar -->
                 <div
-                  class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-semibold text-ink bg-surface/80"
+                  class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-semibold text-ink bg-surface/90 shrink-0"
                 >
                   <span>9:41</span>
-                  <div class="w-20 h-4 rounded-full bg-ink/90"></div>
+                  <div class="w-20 h-[18px] rounded-full bg-ink"></div>
                   <span>5G · 94%</span>
                 </div>
 
-                <!-- Map Viewport -->
+                <!-- Map Viewport (fills available height for realistic phone ratio) -->
                 <div
-                  class="relative h-64 map-grid bg-[#E6E8E2] overflow-hidden"
+                  class="relative flex-1 min-h-0 map-grid bg-[#E6E8E2] overflow-hidden"
                 >
                   <!-- Search Pill -->
                   <div
-                    class="absolute top-3 left-3 right-3 z-10 bg-surface border border-line rounded-full px-3.5 py-2 flex items-center gap-2.5 shadow-float"
+                    class="absolute top-3 left-3 right-3 z-10 bg-surface border border-line rounded-full px-3 py-1.5 flex items-center gap-2 shadow-float"
                   >
                     <span
-                      class="w-6 h-6 rounded-md bg-brand text-onBrand font-extrabold text-xs grid place-items-center"
+                      class="w-5 h-5 rounded-md bg-brand text-onBrand font-extrabold text-[10px] grid place-items-center shrink-0"
                       >P</span
                     >
-                    <span class="text-xs font-medium text-muted truncate"
+                    <span class="text-[11px] font-medium text-muted truncate"
                       >DHA Phase 5, Lahore</span
                     >
                     <span
@@ -909,19 +897,20 @@
                   <!-- OSRM Route Polyline -->
                   <svg
                     class="absolute inset-0 w-full h-full"
-                    viewBox="0 0 340 256"
+                    viewBox="0 0 290 310"
                     fill="none"
+                    preserveAspectRatio="none"
                   >
                     <path
-                      d="M78 192 C115 182, 132 145, 168 134 C204 123, 224 114, 248 92"
+                      d="M66 230 C102 216, 118 168, 152 154 C186 140, 204 126, 224 98"
                       stroke="#3344B7"
-                      stroke-width="4.5"
+                      stroke-width="4"
                       stroke-linecap="round"
                     />
                   </svg>
 
                   <!-- Driver Location Dot -->
-                  <div class="absolute left-[72px] top-[186px]">
+                  <div class="absolute left-[60px] bottom-[72px]">
                     <span
                       class="absolute left-1/2 top-1/2 w-8 h-8 rounded-full bg-route/30 animate-ripple"
                     ></span>
@@ -932,21 +921,21 @@
 
                   <!-- Secondary Price Pin -->
                   <div
-                    class="absolute left-[118px] top-[98px] bg-surface border border-line text-ink text-[11px] font-bold px-2.5 py-1 rounded-full shadow-float"
+                    class="absolute left-[96px] top-[128px] bg-surface border border-line text-ink text-[10px] font-bold px-2.5 py-1 rounded-full shadow-float"
                   >
                     PKR 100
                   </div>
 
                   <!-- Selected Yellow Pin -->
                   <div
-                    class="absolute left-[216px] top-[72px] bg-brand text-onBrand text-[11px] font-extrabold px-3 py-1 rounded-full shadow-panel border border-ink/15"
+                    class="absolute right-[28px] top-[76px] bg-brand text-onBrand text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-panel border border-ink/15"
                   >
                     PKR 150
                   </div>
 
                   <!-- Route ETA Pill -->
                   <div
-                    class="absolute bottom-3 left-3 bg-surface/95 border border-line rounded-full px-3 py-1 text-[11px] font-semibold text-route shadow-float"
+                    class="absolute bottom-5 left-3 bg-surface/95 border border-line rounded-full px-2.5 py-1 text-[10px] font-semibold text-route shadow-float"
                   >
                     OSRM · 0.6 km · 3 min
                   </div>
@@ -954,37 +943,41 @@
 
                 <!-- Bottom Sheet Card -->
                 <div
-                  class="bg-surface p-4 rounded-t-[1.5rem] -mt-3 relative border-t border-line"
+                  class="bg-surface px-4 pt-3 pb-3.5 rounded-t-[1.4rem] -mt-3 relative border-t border-line shrink-0"
                 >
-                  <div class="w-10 h-1 rounded-full bg-line mx-auto mb-3"></div>
+                  <div
+                    class="w-9 h-1 rounded-full bg-line mx-auto mb-2.5"
+                  ></div>
                   <div class="flex items-start justify-between gap-2">
-                    <div>
+                    <div class="min-w-0">
                       <span
                         class="pill-status pill-success text-[10px] py-0.5 px-2"
                         >Approved · Active</span
                       >
-                      <h4 class="mt-1.5 text-sm font-extrabold text-ink">
+                      <h4
+                        class="mt-1.5 text-[13px] font-extrabold text-ink leading-snug"
+                      >
                         14B Sunset Blvd, DHA Phase 5
                       </h4>
-                      <p class="text-[11px] text-muted">
-                        Host: Ali Raza · Every day · 24 hours
+                      <p class="text-[10px] text-muted mt-0.5">
+                        Host: Ali Raza · Every day · 24 hrs
                       </p>
                     </div>
                     <div class="text-right shrink-0">
-                      <p class="text-base font-extrabold text-ink">PKR 150</p>
+                      <p class="text-sm font-extrabold text-ink">PKR 150</p>
                       <p class="text-[10px] text-muted">per hour</p>
                     </div>
                   </div>
 
-                  <div class="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+                  <div class="mt-3 grid grid-cols-2 gap-2 text-[10px]">
                     <div
-                      class="bg-recessed rounded-control px-3 py-2 border border-line/60"
+                      class="bg-recessed rounded-control px-2.5 py-1.5 border border-line/60"
                     >
                       <span class="text-muted block">Distance</span>
                       <strong class="text-ink">600 m via OSRM</strong>
                     </div>
                     <div
-                      class="bg-recessed rounded-control px-3 py-2 border border-line/60"
+                      class="bg-recessed rounded-control px-2.5 py-1.5 border border-line/60"
                     >
                       <span class="text-muted block">Payment</span>
                       <strong class="text-ink">JazzCash / EasyPaisa</strong>
@@ -993,14 +986,14 @@
 
                   <div class="mt-3 flex items-center gap-2">
                     <span
-                      class="btn-brand flex-1 text-center py-2.5 text-xs font-bold"
+                      class="btn-brand flex-1 text-center py-2 text-xs font-bold"
                       >Request Spot</span
                     >
                     <span
-                      class="w-9 h-9 rounded-full border border-line bg-recessed grid place-items-center text-ink"
+                      class="w-8 h-8 rounded-full border border-line bg-recessed grid place-items-center text-ink shrink-0"
                     >
                       <svg
-                        class="w-4 h-4"
+                        class="w-3.5 h-3.5"
                         fill="none"
                         stroke="currentColor"
                         stroke-width="2"
@@ -1016,14 +1009,21 @@
                   </div>
                 </div>
 
-                <!-- Bottom Tab Bar -->
+                <!-- Bottom Tab Bar + Home Indicator -->
                 <div
-                  class="bg-surface border-t border-line px-4 py-2.5 flex items-center justify-around text-[10px] font-semibold text-muted"
+                  class="bg-surface border-t border-line px-4 pt-2 pb-2 shrink-0"
                 >
-                  <span class="text-ink font-bold">Explore</span>
-                  <span>Bookings</span>
-                  <span>Host</span>
-                  <span>Profile</span>
+                  <div
+                    class="flex items-center justify-around text-[10px] font-semibold text-muted"
+                  >
+                    <span class="text-ink font-bold">Explore</span>
+                    <span>Bookings</span>
+                    <span>Host</span>
+                    <span>Profile</span>
+                  </div>
+                  <div
+                    class="w-24 h-1 rounded-full bg-ink/20 mx-auto mt-2"
+                  ></div>
                 </div>
               </div>
             </div>
@@ -1190,7 +1190,7 @@
       </div>
     </section>
 
-    <!-- Escrow & Routing Deep-Dive (Grounded Replacement for unbuilt AI section) -->
+    <!-- Escrow & Routing Deep-Dive (Phase-2 Grounded Replacement for unbuilt AI section) -->
     <section id="escrow" class="py-20 px-4 sm:px-6">
       <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6">
@@ -1814,16 +1814,9 @@
           </div>
         </div>
 
-        <div class="text-xs text-muted md:text-right leading-relaxed">
-          <p class="font-semibold text-ink">
-            Department of Computer Science &amp; IT — The University of Lahore
-            (BSCS Spring 2023–2027)
-          </p>
-          <p class="mt-0.5">
-            Supervised by Ma'am Saman Asad · Muhammad Hassan Jawad Mirza,
-            Abdullah Ehtisham &amp; Muhammad Fahad
-          </p>
-        </div>
+        <p class="text-xs text-muted">
+          &copy; 2026 PeerPark. All rights reserved.
+        </p>
       </div>
     </footer>
   </body>
